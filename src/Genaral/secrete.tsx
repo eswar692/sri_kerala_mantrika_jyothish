@@ -1,10 +1,10 @@
-const phone_number = "8073824074";
-const email = "keralakadekallurujyothishyakendra@gmail.com";
-const whatsapp_number = "8073824074";
-const company_name = "Kerala Kadekalluru Jyothishya Kendra";
-const person_name = "Kerala Kadekalluru Jyothishya Kendra";
+const phone_number = "9148405188";
+const email = "";
+const whatsapp_number = "9148405188";
+const company_name = "Kerala Jyothish";
+const person_name = "Kerala Jyothish";
 const address = "Kerala, India";
-const website_url = "https://keralakadekallurujyothishyakendra.in";
+const website_url = "https://keralajyothish.in";
 
 export {
   phone_number,
