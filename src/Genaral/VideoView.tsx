@@ -1,72 +1,125 @@
 import { phone_number, whatsapp_number, company_name } from "./secrete";
-import { Phone, MessageCircle } from "lucide-react";
 
 const ImageView = () => {
   return (
-    <div className="relative w-full h-[450px] overflow-hidden mb-2">
-      {/* Image Background */}
+    <div className="relative w-full h-[520px] overflow-hidden font-sans">
+      {/* Background Image */}
       <img
-        src="https://i.pinimg.com/736x/b6/60/33/b66033ad954c9e1efbe66fe079e4ab75.jpg"
+        src="https://i.pinimg.com/1200x/a7/00/1e/a7001e20fbd83ebed5cbff107bb044d4.jpg"
         alt="Guidance and Consultation Banner"
-        className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[2000ms]"
+        className="w-full h-full object-cover scale-110 hover:scale-105 transition-transform duration-[3000ms] ease-out"
       />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-stone-950/70"></div>
+      {/* Multi-layer overlay for depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-stone-950/80 via-stone-900/65 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-transparent to-stone-950/20" />
 
-      {/* Subtle emerald glow bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-emerald-950/40 to-transparent"></div>
+      {/* Decorative vertical accent line */}
+      <div className="absolute left-10 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-amber-400/50 to-transparent hidden md:block" />
 
-      {/* Decorative top border line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent"></div>
+      {/* Top-left corner bracket */}
+      <div className="absolute top-8 left-8 w-8 h-8 border-t-2 border-l-2 border-amber-400/70 hidden md:block" />
+      {/* Bottom-right corner bracket */}
+      <div className="absolute bottom-8 right-8 w-8 h-8 border-b-2 border-r-2 border-amber-400/70 hidden md:block" />
 
-      {/* Text & Buttons Overlay */}
-      <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-6 z-10">
-        {/* Eyebrow label */}
-        <p className="text-emerald-400 font-serif text-xs md:text-sm tracking-[0.3em] uppercase mb-3">
-          Trusted Guidance Services
-        </p>
+      {/* Main content — left-aligned layout */}
+      <div className="absolute inset-0 flex flex-col justify-center px-8 md:px-16 z-10 max-w-2xl">
+        {/* Eyebrow */}
+        <div className="flex items-center gap-3 mb-5">
+          <span className="w-5 h-px bg-amber-400" />
+          <p className="text-amber-400 text-[10px] md:text-xs font-medium tracking-[0.35em] uppercase">
+            Trusted Guidance Services
+          </p>
+        </div>
 
-        <h1 className="text-3xl md:text-5xl font-serif font-bold text-stone-100 drop-shadow-lg tracking-widest uppercase">
+        {/* Headline */}
+        <h1
+          className="text-4xl md:text-6xl font-black text-white leading-none tracking-tight uppercase mb-2"
+          style={{ fontFamily: "'Georgia', serif", letterSpacing: "-0.01em" }}
+        >
           {company_name}
         </h1>
 
-        {/* Divider */}
-        <div className="w-12 h-[1px] bg-emerald-500 my-5"></div>
+        {/* Amber underline accent */}
+        <div className="w-16 h-1 bg-amber-400 mt-3 mb-6 rounded-full" />
 
-        <p className="text-stone-300 text-sm md:text-base font-light tracking-wide leading-relaxed max-w-xs md:max-w-lg">
-          Professional personal consultation and supportive guidance services
-          designed to help you make informed decisions with clarity and
-          confidence.
+        {/* Body text */}
+        <p className="text-stone-300 text-sm md:text-base leading-relaxed max-w-sm font-light mb-10">
+          Professional personal consultation and supportive guidance — helping
+          you make informed decisions with clarity and confidence.
         </p>
 
-        <div className="mt-8 flex gap-4">
-          {/* Call Button */}
+        {/* CTA Buttons */}
+        <div className="flex flex-wrap gap-3">
+          {/* Call Button — solid amber */}
           <a
             href={`tel:${phone_number}`}
-            className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600
-            text-stone-100 px-6 py-3 rounded-full font-serif font-semibold
-            text-sm tracking-widest uppercase shadow-lg shadow-emerald-900/50
-            transition-colors duration-300"
+            className="
+              group flex items-center gap-2.5
+              bg-amber-400 hover:bg-amber-300
+              text-stone-950 font-bold
+              text-xs tracking-[0.15em] uppercase
+              px-6 py-3.5 rounded-sm
+              transition-colors duration-200
+              shadow-lg shadow-amber-900/30
+            "
           >
-            <Phone size={16} />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
             Contact Us
           </a>
 
-          {/* WhatsApp Button */}
+          {/* WhatsApp Button — outlined */}
           <a
             href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 border border-emerald-600/60
-            text-emerald-400 px-6 py-3 rounded-full font-serif font-semibold
-            text-sm tracking-widest uppercase backdrop-blur-sm
-            hover:bg-emerald-900/30 transition-colors duration-300"
+            className="
+              group flex items-center gap-2.5
+              border-2 border-white/30 hover:border-white/60
+              text-white/80 hover:text-white
+              font-semibold
+              text-xs tracking-[0.15em] uppercase
+              px-6 py-3.5 rounded-sm
+              transition-all duration-200
+              backdrop-blur-sm
+            "
           >
-            <MessageCircle size={16} />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
             WhatsApp
           </a>
         </div>
+      </div>
+
+      {/* Bottom strip: subtle info bar */}
+      <div className="absolute bottom-0 left-0 right-0 h-10 bg-amber-400/10 backdrop-blur-sm border-t border-amber-400/20 flex items-center px-8 md:px-16 gap-2 z-10">
+        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+        <p className="text-amber-300/70 text-[10px] tracking-widest uppercase font-medium">
+          Available for consultations
+        </p>
       </div>
     </div>
   );

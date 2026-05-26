@@ -1,188 +1,300 @@
-import { motion } from "framer-motion";
-import { ChevronRight, Phone } from "lucide-react";
-import useInViewOnce from "./InView";
 import {
   company_name,
   person_name,
   phone_number,
   website_url,
+  whatsapp_number,
 } from "./secrete";
 
+const services = [
+  "Relationship Consultation",
+  "Marriage Consultation",
+  "Career Guidance",
+  "Business Advisory",
+  "Personal Consultation",
+];
+
+const whyChoose = [
+  "Confidential Discussions",
+  "Professional Approach",
+  "Client-Focused Sessions",
+  "Online & Offline Consultation",
+];
+
+const PhoneIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const MapIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
+
+const WhatsAppIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+  </svg>
+);
+
+/* ── Footer ── */
+
 export default function Footer() {
-  const [ref, inView] = useInViewOnce(0.2);
-
-  const services = [
-    "Relationship Consultation",
-    "Marriage Consultation",
-    "Career Guidance",
-    "Business Advisory",
-    "Personal Consultation",
-  ];
-
-  const whyChoose = [
-    "Confidential Discussions",
-    "Professional Approach",
-    "Client-Focused Sessions",
-    "Online & Offline Consultation",
-  ];
-
   return (
-    <motion.footer
-      className="relative mt-2 w-full overflow-hidden text-stone-100
-      bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 pt-20
-      border-t border-emerald-800/40"
-    >
-      {/* Background Glows */}
-      <div className="absolute -top-24 -left-24 w-[450px] h-[450px] bg-emerald-900 rounded-full blur-3xl opacity-20"></div>
-      <div className="absolute top-1/4 -right-32 w-[520px] h-[520px] bg-stone-800 rounded-full blur-3xl opacity-30"></div>
-      <div className="absolute bottom-0 left-1/3 w-[420px] h-[420px] bg-emerald-950 rounded-full blur-3xl opacity-25"></div>
+    <footer className="w-full bg-stone-950 overflow-hidden">
+      {/* Amber top accent */}
+      <div className="h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 
-      <motion.div
-        ref={ref}
-        initial={{ y: 40, opacity: 0 }}
-        animate={inView ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.8 }}
-        className="relative max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-5 gap-6"
-      >
-        {/* ABOUT */}
-        <div className="rounded-2xl p-6 bg-stone-900/80 border border-emerald-800/30 shadow-lg shadow-black/20">
-          <h2 className="font-serif text-xl font-bold mb-3 tracking-widest uppercase text-stone-100">
-            About {company_name}
-          </h2>
-          <p className="text-sm leading-relaxed text-stone-400 font-light tracking-wide">
-            <span className="text-emerald-400 font-medium">{company_name}</span>{" "}
-            provides structured consultation and advisory services.{" "}
-            <span className="text-emerald-400 font-medium">{person_name}</span>{" "}
-            conducts sessions focused on clarity, thoughtful discussion, and
-            informed decision-making.
-          </p>
-        </div>
+      {/* Main content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-stone-900">
+          {/* Col 1 — Brand */}
+          <div className="py-10 pr-0 md:pr-8 border-b md:border-b-0 md:border-r border-stone-900">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-4 h-px bg-amber-400" />
+              <p className="text-amber-400/70 text-[9px] tracking-[0.3em] uppercase font-medium">
+                Advisory & Consultation
+              </p>
+            </div>
 
-        {/* CONTACT */}
-        <div className="rounded-2xl p-6 bg-stone-900/80 border border-emerald-800/30 shadow-lg shadow-black/20">
-          <h2 className="font-serif text-xl font-bold mb-4 tracking-widest uppercase text-stone-100">
-            Contact
-          </h2>
+            <h2
+              className="text-white text-xl font-black uppercase tracking-widest leading-tight mb-4"
+              style={{ fontFamily: "'Georgia', serif" }}
+            >
+              {company_name}
+            </h2>
 
-          <p className="flex items-center gap-2 text-emerald-400 text-sm font-medium">
-            <Phone className="w-4 h-4" />
-            {phone_number}
-          </p>
+            <div className="w-8 h-px bg-amber-400 mb-4" />
 
-          <p className="flex items-center gap-2 mt-2 text-emerald-400 text-sm font-medium">
-            <Phone className="w-4 h-4" />
-            91875 83929
-          </p>
+            <p className="text-stone-500 text-sm leading-relaxed font-light max-w-[220px]">
+              Structured sessions with{" "}
+              <span className="text-amber-400/80 font-medium">
+                {person_name}
+              </span>{" "}
+              — helping individuals navigate relationships, careers, and life
+              decisions with clarity.
+            </p>
 
-          <p className="text-sm mt-4 leading-relaxed text-stone-400 font-light tracking-wide">
-            No. 34, 7th Cross, Vijay Nagar
-            <br />
-            Bilekahalli, Bengaluru – 560076
-            <br />
-            Karnataka, India
-          </p>
-        </div>
-
-        {/* SERVICES */}
-        <div className="rounded-2xl p-6 bg-stone-900/80 border border-emerald-800/30 shadow-lg shadow-black/20">
-          <h2 className="font-serif text-xl font-bold mb-3 tracking-widest uppercase text-stone-100">
-            Services
-          </h2>
-          <ul className="space-y-2 text-sm">
-            {services.map((service, i) => (
-              <li
-                key={i}
-                className="flex items-center gap-2 text-stone-400 font-light tracking-wide hover:text-emerald-400 transition-colors duration-200"
-              >
-                <ChevronRight className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                {service}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* WHY CHOOSE */}
-        <div className="rounded-2xl p-6 bg-stone-900/80 border border-emerald-800/30 shadow-lg shadow-black/20">
-          <h2 className="font-serif text-xl font-bold mb-3 tracking-widest uppercase text-stone-100">
-            Why Choose Us
-          </h2>
-          <ul className="space-y-2 text-sm">
-            {whyChoose.map((item, i) => (
-              <li
-                key={i}
-                className="flex items-center gap-2 text-stone-400 font-light tracking-wide hover:text-emerald-400 transition-colors duration-200"
-              >
-                <ChevronRight className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* LEGAL */}
-        <div className="rounded-2xl p-6 bg-stone-900/80 border border-emerald-800/30 shadow-lg shadow-black/20">
-          <h2 className="font-serif text-xl font-bold mb-3 tracking-widest uppercase text-stone-100">
-            Legal
-          </h2>
-          <ul className="space-y-3 text-sm">
-            <li>
+            {/* CTA quick buttons */}
+            <div className="mt-6 flex flex-col gap-2">
               <a
-                href="/privacy-policy"
-                className="text-stone-400 font-light tracking-wide hover:text-emerald-400 transition-colors duration-200"
+                href={`tel:${phone_number}`}
+                className="
+                  flex items-center gap-2
+                  bg-amber-400 hover:bg-amber-300
+                  text-stone-950 font-black
+                  text-[9px] tracking-[0.2em] uppercase
+                  px-4 py-2.5 rounded-sm
+                  transition-colors duration-200
+                  no-underline w-fit
+                "
               >
-                Privacy Policy
+                <PhoneIcon />
+                Call Now
               </a>
-            </li>
-            <li>
               <a
-                href="/terms"
-                className="text-stone-400 font-light tracking-wide hover:text-emerald-400 transition-colors duration-200"
+                href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  flex items-center gap-2
+                  border border-stone-800 hover:border-amber-400/40
+                  text-stone-500 hover:text-amber-400
+                  font-bold text-[9px] tracking-[0.2em] uppercase
+                  px-4 py-2.5 rounded-sm
+                  transition-all duration-200
+                  no-underline w-fit
+                "
               >
-                Terms & Conditions
+                <WhatsAppIcon />
+                WhatsApp
               </a>
-            </li>
-          </ul>
-        </div>
-      </motion.div>
+            </div>
+          </div>
 
-      <CopyRightAndContact />
-    </motion.footer>
+          {/* Col 2 — Contact */}
+          <div className="py-10 px-0 md:px-8 border-b md:border-b-0 md:border-r border-stone-900">
+            <ColLabel>Contact</ColLabel>
+
+            <ContactItem icon={<PhoneIcon />}>
+              <a
+                href={`tel:${phone_number}`}
+                className="text-stone-300 text-sm no-underline hover:text-amber-400 transition-colors duration-200 block"
+              >
+                {phone_number}
+              </a>
+              <span className="text-stone-600 text-xs">
+                Mon – Sat, 9am – 7pm
+              </span>
+            </ContactItem>
+
+            <ContactItem icon={<WhatsAppIcon />}>
+              <a
+                href={`https://wa.me/${whatsapp_number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-stone-300 text-sm no-underline hover:text-amber-400 transition-colors duration-200 block"
+              >
+                {whatsapp_number}
+              </a>
+              <span className="text-stone-600 text-xs">WhatsApp available</span>
+            </ContactItem>
+
+            <ContactItem icon={<MapIcon />}>
+              <span className="text-stone-500 text-xs leading-relaxed">
+                Karnataka, India
+              </span>
+            </ContactItem>
+          </div>
+
+          {/* Col 3 — Services */}
+          <div className="py-10 px-0 md:px-8 border-b lg:border-b-0 lg:border-r border-stone-900">
+            <ColLabel>Services</ColLabel>
+            <LinkList items={services} />
+          </div>
+
+          {/* Col 4 — Why Choose + Legal */}
+          <div className="py-10 pl-0 lg:pl-8">
+            <ColLabel>Why Choose Us</ColLabel>
+            <LinkList items={whyChoose} />
+
+            <div className="mt-8 pt-6 border-t border-stone-900">
+              <ColLabel>Legal</ColLabel>
+              <LinkList
+                items={[
+                  { label: "Privacy Policy", href: "/privacy-policy" },
+                  { label: "Terms & Conditions", href: "/terms" },
+                ]}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-4">
+          <p className="text-stone-700 text-[11px] tracking-wide">
+            © {new Date().getFullYear()}{" "}
+            <a
+              href={website_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400/50 hover:text-amber-400 transition-colors duration-200 no-underline"
+            >
+              {company_name}
+            </a>{" "}
+            — All Rights Reserved
+          </p>
+          <div className="flex items-center gap-5">
+            {[
+              { label: "Privacy", href: "/privacy-policy" },
+              { label: "Terms", href: "/terms" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-stone-700 hover:text-amber-400 text-[10px] tracking-[0.18em] uppercase no-underline transition-colors duration-200"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
 
-const CopyRightAndContact = () => {
-  return (
-    <div className="bg-stone-950 border-t border-emerald-800/30 py-5">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-        <div className="text-stone-500 font-light tracking-wide font-serif">
-          © {new Date().getFullYear()}{" "}
-          <a
-            href={website_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-emerald-400 font-medium hover:text-emerald-300 transition-colors duration-200"
-          >
-            {company_name}
-          </a>{" "}
-          – All Rights Reserved.
-        </div>
+/* ── Sub-components ── */
 
-        {/* Inline Legal Links */}
-        <div className="flex gap-6 font-serif tracking-widest uppercase text-xs">
-          <a
-            href="/privacy-policy"
-            className="text-stone-500 hover:text-emerald-400 transition-colors duration-200"
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="/terms"
-            className="text-stone-500 hover:text-emerald-400 transition-colors duration-200"
-          >
-            Terms
-          </a>
-        </div>
-      </div>
+function ColLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 mb-5 pb-3 border-b border-stone-900">
+      <span className="w-3 h-px bg-amber-400" />
+      <p className="text-amber-400/60 text-[9px] tracking-[0.28em] uppercase font-medium m-0">
+        {children}
+      </p>
     </div>
   );
-};
+}
+
+function ContactItem({
+  icon,
+  children,
+}: {
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-3 mb-4">
+      <div className="w-7 h-7 border border-stone-800 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5 text-amber-400/70">
+        {icon}
+      </div>
+      <div className="flex flex-col gap-0.5">{children}</div>
+    </div>
+  );
+}
+
+function LinkList({
+  items,
+}: {
+  items: (string | { label: string; href: string })[];
+}) {
+  return (
+    <ul className="list-none p-0 m-0 flex flex-col gap-2.5">
+      {items.map((item, i) => {
+        const label = typeof item === "string" ? item : item.label;
+        const href = typeof item === "object" ? item.href : "#";
+        return (
+          <li key={i}>
+            <a
+              href={href}
+              className="
+                flex items-center gap-2.5
+                text-stone-500 hover:text-amber-400
+                text-[12.5px] font-light no-underline
+                transition-colors duration-200
+                group
+              "
+            >
+              <span className="w-1 h-1 rounded-full bg-stone-700 group-hover:bg-amber-400 transition-colors duration-200 flex-shrink-0" />
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

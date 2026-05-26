@@ -41,14 +41,14 @@ export default function FAQ() {
   };
 
   return (
-    <section className="relative py-24 px-6 bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 overflow-hidden border-t border-emerald-800/30">
+    <section className="relative py-24 px-6 bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 overflow-hidden border-t border-amber-800/30">
       {/* Background Glows */}
-      <div className="absolute top-10 left-10 w-64 h-64 bg-emerald-900/15 rounded-full blur-3xl"></div>
+      <div className="absolute top-10 left-10 w-64 h-64 bg-amber-900/15 rounded-full blur-3xl"></div>
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-stone-800/20 rounded-full blur-3xl"></div>
 
       <div className="relative max-w-5xl mx-auto">
         {/* Heading */}
-        <p className="text-center text-emerald-400 font-serif text-xs tracking-[0.3em] uppercase mb-3">
+        <p className="text-center text-amber-400 font-serif text-xs tracking-[0.3em] uppercase mb-3">
           Have Questions?
         </p>
         <h2 className="text-4xl md:text-5xl font-serif font-bold text-center text-stone-100 tracking-widest uppercase">
@@ -56,7 +56,7 @@ export default function FAQ() {
         </h2>
 
         {/* Divider */}
-        <div className="w-16 h-[1px] bg-emerald-500 mx-auto my-5"></div>
+        <div className="w-16 h-[1px] bg-amber-500 mx-auto my-5"></div>
 
         <p className="text-center text-stone-400 font-light tracking-wide text-base">
           Quick answers to help you understand our consultation services better.
@@ -70,8 +70,8 @@ export default function FAQ() {
               className={`rounded-2xl bg-stone-900 border transition-all duration-300 overflow-hidden shadow-md shadow-black/20
                 ${
                   openIndex === index
-                    ? "border-emerald-600/50 shadow-emerald-900/20"
-                    : "border-emerald-800/30 hover:border-emerald-700/50"
+                    ? "border-amber-600/50 shadow-amber-900/20"
+                    : "border-amber-800/30 hover:border-amber-700/50"
                 }`}
             >
               <button
@@ -80,12 +80,12 @@ export default function FAQ() {
               >
                 <span
                   className={`font-serif text-base md:text-lg tracking-wide transition-colors duration-300
-                    ${openIndex === index ? "text-emerald-400" : "text-stone-100"}`}
+                    ${openIndex === index ? "text-amber-400" : "text-stone-100"}`}
                 >
                   {faq.question}
                 </span>
                 {openIndex === index ? (
-                  <ChevronUp className="w-5 h-5 text-emerald-400 flex-shrink-0 ml-4" />
+                  <ChevronUp className="w-5 h-5 text-amber-400 flex-shrink-0 ml-4" />
                 ) : (
                   <ChevronDown className="w-5 h-5 text-stone-500 flex-shrink-0 ml-4" />
                 )}
@@ -99,7 +99,7 @@ export default function FAQ() {
                 }`}
               >
                 {/* Answer top border */}
-                <div className="mx-6 h-[1px] bg-emerald-800/40"></div>
+                <div className="mx-6 h-[1px] bg-amber-400"></div>
                 <div className="px-6 py-5 text-stone-400 leading-relaxed font-light tracking-wide text-sm">
                   {faq.answer}
                 </div>
@@ -116,7 +116,7 @@ export default function FAQ() {
             rel="noopener noreferrer"
           >
             <button
-              className="flex items-center gap-3 bg-emerald-700 hover:bg-emerald-600
+              className="flex items-center gap-3 bg-amber-700 hover:bg-emerald-600
               text-stone-100 font-serif font-semibold text-sm
               tracking-widest uppercase py-4 px-8 rounded-full
               shadow-lg shadow-emerald-900/40 transition-colors duration-300"

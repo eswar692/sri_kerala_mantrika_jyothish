@@ -1,10 +1,10 @@
-const phone_number = "7975610493";
+const phone_number = "6300315504";
 const email = "";
-const whatsapp_number = "7975610493";
-const company_name = "Kerala Bhagavathi Jyothish";
+const whatsapp_number = "6300315504";
+const company_name = "Sri Kerala Mantrika Jyothish";
 const person_name = "Kerala Bhagavathi Jyothish";
 const address = "";
-const website_url = "https://keralabhagavathijyothish.in";
+const website_url = "https://srikeralamantrikajyothish.in/";
 
 export {
   phone_number,

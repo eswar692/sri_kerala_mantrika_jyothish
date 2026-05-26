@@ -8,7 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import Testimonials from "../Genaral/Testimonial";
+// import Testimonials from "../Genaral/Testimonial";
 import FAQ from "../Genaral/FAQ";
 import CardCarousel from "../Genaral/CardsCarousel";
 import {
@@ -30,7 +30,7 @@ const Home = () => {
       <ConsultationServicesModern />
       <AllServicesModern />
       <HomeLastDesign />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <FAQ />
     </div>
   );
@@ -38,122 +38,288 @@ const Home = () => {
 
 export default Home;
 
-/* ================= PROBLEMS ================= */
-const Problems = () => {
-  const services = [
-    {
-      title: "Relationship Consultation",
-      desc: "Professional guidance sessions available via call and WhatsApp consultation.",
-      img: "https://i.pinimg.com/736x/4a/c8/aa/4ac8aaa977a4eef9bb1eac0041929380.jpg",
-    },
-    {
-      title: "Marriage Consultation",
-      desc: "Confidential advisory sessions focused on communication and understanding.",
-      img: "https://i.pinimg.com/1200x/c1/2b/fc/c12bfc17ac4630ade4f0e1e4a1f819e2.jpg",
-    },
-    {
-      title: "Education Guidance",
-      desc: "Structured consultation to discuss focus, planning, and academic direction.",
-      img: "https://i.pinimg.com/736x/73/49/66/73496669119b34a1dd1ab91ffd626f68.jpg",
-    },
-  ];
+const services = [
+  {
+    title: "Relationship Consultation",
+    desc: "Expert guidance to help you understand, navigate, and strengthen your personal relationships through structured, confidential sessions.",
+    img: "https://i.pinimg.com/736x/af/35/cb/af35cbd9e136aa68be427cf9b1b35010.jpg",
+    tag: "Personal",
+  },
+  {
+    title: "Marriage Consultation",
+    desc: "Supportive advisory sessions focused on rebuilding trust, improving communication, and creating lasting harmony between partners.",
+    img: "https://i.pinimg.com/736x/f5/52/6d/f5526d5d3a2bf351ae0121586c78cce0.jpg",
+    tag: "Family",
+  },
+  {
+    title: "Education Guidance",
+    desc: "Structured consultation to clarify academic goals, build focus strategies, and make confident decisions about your educational path.",
+    img: "https://i.pinimg.com/1200x/84/80/b9/8480b9ae96a37d0b8a7aa259a7d87fb9.jpg",
+    tag: "Academic",
+  },
+];
 
+const Problems = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4 py-10">
-      {services.map((item, index) => (
-        <div
-          key={index}
-          className="bg-stone-900 border border-emerald-800/30 rounded-xl overflow-hidden shadow-lg shadow-black/30 hover:border-emerald-600/50 transition-colors duration-300"
-        >
-          <img
-            src={item.img}
-            alt={item.title}
-            className="w-full h-56 object-cover"
-          />
-          <div className="p-5 text-center">
-            <h3 className="text-lg font-serif font-bold text-stone-100 tracking-widest uppercase">
-              {item.title}
-            </h3>
-            <p className="text-sm text-stone-400 font-light tracking-wide mt-2">
-              {item.desc}
-            </p>
-            <a
-              href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block mt-4"
-            >
-              <button className="bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-2 rounded-full text-sm font-serif tracking-widest uppercase transition-colors duration-300 shadow-md shadow-emerald-900/40">
-                WhatsApp
-              </button>
-            </a>
-          </div>
+    <section className="w-full bg-stone-950 py-20 px-4">
+      {/* Section Header */}
+      <div className="max-w-6xl mx-auto mb-14">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="w-5 h-px bg-amber-400" />
+          <p className="text-amber-400 text-[10px] tracking-[0.35em] uppercase font-medium">
+            Areas We Cover
+          </p>
         </div>
-      ))}
-    </div>
+        <h2
+          className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-none mb-4"
+          style={{ fontFamily: "'Georgia', serif" }}
+        >
+          We Help With
+        </h2>
+        <div className="w-12 h-1 bg-amber-400 rounded-full" />
+      </div>
+
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto">
+        {services.map((item, index) => (
+          <div
+            key={index}
+            className="
+              group relative flex flex-col
+              bg-stone-900 border border-stone-800
+              hover:border-amber-400/40
+              rounded-sm overflow-hidden
+              transition-all duration-500
+            "
+          >
+            {/* Image */}
+            <div className="relative h-52 overflow-hidden">
+              <img
+                src={item.img}
+                alt={item.title}
+                className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-stone-950/40 group-hover:bg-stone-950/20 transition-colors duration-500" />
+
+              {/* Tag */}
+              <span className="absolute top-4 left-4 bg-amber-400 text-stone-950 text-[9px] font-black tracking-[0.2em] uppercase px-2.5 py-1 rounded-sm">
+                {item.tag}
+              </span>
+
+              {/* Amber reveal line */}
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col flex-1 p-6">
+              <h3
+                className="text-base font-bold text-white uppercase tracking-wider mb-3 leading-tight"
+                style={{ fontFamily: "'Georgia', serif" }}
+              >
+                {item.title}
+              </h3>
+              <p className="text-stone-400 text-sm leading-relaxed font-light flex-1 mb-6">
+                {item.desc}
+              </p>
+
+              {/* CTA */}
+              <div className="pt-4 border-t border-stone-800">
+                <a
+                  href={`https://wa.me/${whatsapp_number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+                    flex items-center justify-center gap-2
+                    border border-stone-700 hover:border-amber-400/50
+                    text-stone-400 hover:text-amber-400
+                    font-bold text-[10px] tracking-[0.15em] uppercase
+                    px-4 py-2.5 rounded-sm w-full
+                    transition-all duration-200
+                  "
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 
 /* ================= ABOUT SECTION ================= */
 const AboutSection = () => {
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-b from-stone-950 via-neutral-900 to-stone-950 overflow-hidden">
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-900/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-950/30 rounded-full blur-3xl pointer-events-none"></div>
+    <section className="relative w-full bg-stone-950 py-20 px-6 overflow-hidden">
+      {/* Decorative corner brackets */}
+      <div className="absolute top-8 left-8 w-8 h-8 border-t-2 border-l-2 border-amber-400/40 hidden md:block" />
+      <div className="absolute bottom-8 right-8 w-8 h-8 border-b-2 border-r-2 border-amber-400/40 hidden md:block" />
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left Side Content */}
-        <div className="space-y-6 md:pr-6 text-center md:text-left">
-          <button className="border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full text-sm font-serif tracking-widest uppercase shadow-md shadow-emerald-900/20 hover:bg-emerald-900/20 transition-colors duration-300">
-            About Our Services
-          </button>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative z-10">
+        {/* Left: Image */}
+        <div className="relative flex justify-center order-2 md:order-1">
+          {/* Amber vertical accent */}
+          <div className="absolute left-0 top-8 bottom-8 w-px bg-gradient-to-b from-transparent via-amber-400/50 to-transparent hidden md:block" />
 
-          <h2 className="text-xl md:text-3xl font-serif font-bold text-stone-100 tracking-widest uppercase">
+          <div className="relative w-full max-w-md ml-0 md:ml-8">
+            <img
+              src="https://i.pinimg.com/736x/00/a3/73/00a373f84f5bb7778ab002feff728718.jpg"
+              alt="Consultation Services"
+              className="
+                w-full h-[420px] object-cover rounded-sm
+                border border-stone-800
+                group-hover:border-amber-400/40
+                shadow-2xl shadow-black/60
+                hover:scale-[1.02] transition-transform duration-700 ease-out
+              "
+            />
+
+            {/* Floating stat card */}
+            <div
+              className="
+                absolute -bottom-5 -right-5 md:-right-8
+                bg-stone-900 border border-stone-800
+                rounded-sm px-5 py-4 shadow-xl
+              "
+            >
+              <p
+                className="text-amber-400 text-2xl font-black leading-none"
+                style={{ fontFamily: "'Georgia', serif" }}
+              >
+                100%
+              </p>
+              <p className="text-stone-400 text-[10px] tracking-[0.2em] uppercase font-medium mt-1">
+                Confidential
+              </p>
+            </div>
+
+            {/* Amber corner accent on image */}
+            <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-amber-400/70" />
+          </div>
+        </div>
+
+        {/* Right: Content */}
+        <div className="space-y-6 order-1 md:order-2">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3">
+            <span className="w-5 h-px bg-amber-400" />
+            <p className="text-amber-400 text-[10px] tracking-[0.35em] uppercase font-medium">
+              About Our Services
+            </p>
+          </div>
+
+          {/* Headline */}
+          <h2
+            className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-none"
+            style={{ fontFamily: "'Georgia', serif" }}
+          >
             {company_name}
           </h2>
 
-          <p className="text-stone-400 leading-relaxed text-lg font-light tracking-wide">
-            <span className="text-emerald-400 font-medium">{company_name}</span>{" "}
+          {/* Amber underline */}
+          <div className="w-12 h-1 bg-amber-400 rounded-full" />
+
+          {/* Body copy */}
+          <p className="text-stone-400 leading-relaxed text-base font-light">
+            <span className="text-amber-400 font-semibold">{company_name}</span>{" "}
             offers professional consultation and advisory services designed to
             support individuals in making informed life decisions with clarity
             and confidence.
           </p>
 
-          <p className="text-stone-400 leading-relaxed text-lg font-light tracking-wide">
-            Our approach focuses on structured discussion, thoughtful
-            perspective, and practical guidance tailored to each client's
-            situation. Sessions are conducted with professionalism,
+          <p className="text-stone-400 leading-relaxed text-base font-light">
+            Our approach is built on structured discussion, thoughtful
+            perspective, and practical guidance tailored to each client's unique
+            situation — always conducted with full professionalism,
             confidentiality, and respect.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
+          {/* Trust pillars */}
+          <div className="grid grid-cols-3 gap-3 pt-2">
+            {["Private", "Professional", "Proven"].map((label) => (
+              <div
+                key={label}
+                className="border border-stone-800 rounded-sm px-3 py-3 text-center"
+              >
+                <div className="w-4 h-px bg-amber-400 mx-auto mb-2" />
+                <p className="text-stone-300 text-[10px] tracking-[0.2em] uppercase font-semibold">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={`tel:${phone_number}`}
-              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm shadow-lg shadow-emerald-900/40 transition-colors duration-300"
+              className="
+                flex items-center gap-2
+                bg-amber-400 hover:bg-amber-300
+                text-stone-950 font-black
+                text-[10px] tracking-[0.15em] uppercase
+                px-6 py-3.5 rounded-sm
+                transition-colors duration-200
+                shadow-lg shadow-amber-900/30
+              "
             >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
               Contact Us
             </a>
             <a
               href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm hover:bg-emerald-900/20 transition-colors duration-300"
+              className="
+                flex items-center gap-2
+                border-2 border-white/20 hover:border-white/50
+                text-white/70 hover:text-white
+                font-bold text-[10px] tracking-[0.15em] uppercase
+                px-6 py-3.5 rounded-sm
+                transition-all duration-200
+              "
             >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
               WhatsApp
             </a>
-          </div>
-        </div>
-
-        {/* Right Side Image */}
-        <div className="flex justify-center relative">
-          <div className="relative w-full max-w-md">
-            <img
-              src="https://i.pinimg.com/736x/80/83/0b/80830b2e4eb5bdf0e504339397ca3f61.jpg"
-              alt="Consultation Services Banner"
-              className="w-full h-[420px] rounded-2xl object-cover shadow-2xl shadow-black/50 border border-emerald-800/30 hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-emerald-900/30 blur-3xl rounded-full"></div>
-            <div className="absolute -top-6 -left-6 w-24 h-24 bg-stone-800/40 blur-3xl rounded-full"></div>
           </div>
         </div>
       </div>
@@ -162,148 +328,206 @@ const AboutSection = () => {
 };
 
 /* ================= CONSULTATION SERVICES ================= */
+
 const ConsultationServices = () => {
-  const services = [
-    {
-      title: "Relationship Consultation",
-      desc: "Professional consultation sessions focused on improving communication, understanding perspectives, and strengthening relationships.",
-      img: "https://i.pinimg.com/1200x/56/23/3a/56233a0caad6ac1136c682118ca138f8.jpg",
-    },
-    {
-      title: "Couple Guidance",
-      desc: "Confidential advisory sessions designed to support partners in resolving misunderstandings and building mutual respect.",
-      img: "https://i.pinimg.com/736x/da/1e/de/da1ede4ba8faa752488419d5a2802fd7.jpg",
-    },
-    {
-      title: "Personal Advisory",
-      desc: "Structured discussions to help individuals navigate emotional challenges with clarity and thoughtful decision-making.",
-      img: "https://i.pinimg.com/736x/bc/49/b6/bc49b6e04d96e9d687ea1740e4cc93ed.jpg",
-    },
-    {
-      title: "Family Consultation",
-      desc: "Supportive consultation focused on promoting constructive dialogue and improving harmony within families.",
-      img: "https://i.pinimg.com/736x/e7/b3/63/e7b36387a8c950dbb340455e0fdbdb1e.jpg",
-    },
-  ];
-
   return (
-    <section className="relative py-20 bg-gradient-to-b from-neutral-900 via-stone-950 to-neutral-900 overflow-hidden">
-      <div className="absolute top-0 left-0 w-72 h-72 bg-emerald-900/15 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-stone-800/30 rounded-full blur-3xl"></div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-        <h2 className="text-3xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase drop-shadow-lg mb-4">
+    <section className="w-full bg-stone-950 py-20 px-4 overflow-hidden">
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto mb-14">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="w-5 h-px bg-amber-400" />
+          <p className="text-amber-400 text-[10px] tracking-[0.35em] uppercase font-medium">
+            What We Offer
+          </p>
+        </div>
+        <h2
+          className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-none mb-4"
+          style={{ fontFamily: "'Georgia', serif" }}
+        >
           Our Consultation Services
         </h2>
-        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-14"></div>
+        <div className="w-12 h-1 bg-amber-400 rounded-full" />
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service, idx) => (
-            <div
-              key={idx}
-              className="group relative bg-stone-900/80 border border-emerald-800/30 rounded-2xl overflow-hidden shadow-lg hover:border-emerald-600/50 hover:shadow-emerald-900/30 hover:scale-[1.03] transition-all duration-500"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={service.img}
-                  alt={service.title}
-                  className="w-full h-56 object-cover transform group-hover:scale-110 transition duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
-              </div>
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto">
+        {services.map((service, idx) => (
+          <div
+            key={idx}
+            className="
+              group flex flex-col
+              bg-stone-900 border border-stone-800
+              hover:border-amber-400/40
+              rounded-sm overflow-hidden
+              transition-all duration-500
+            "
+          >
+            {/* Image */}
+            <div className="relative h-52 overflow-hidden">
+              <img
+                src={service.img}
+                alt={service.title}
+                className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-stone-950/40 group-hover:bg-stone-950/20 transition-colors duration-500" />
 
-              <div className="p-6 space-y-4 text-center">
-                <h3 className="text-lg font-serif font-bold text-stone-100 tracking-widest uppercase">
-                  {service.title}
-                </h3>
-                <p className="text-stone-400 text-sm leading-relaxed font-light tracking-wide">
-                  {service.desc}
-                </p>
-                <a href={`tel:${phone_number}`}>
-                  <button className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-700 hover:bg-emerald-600 text-stone-100 font-serif text-sm tracking-widest uppercase shadow-md shadow-emerald-900/40 transition-colors duration-300">
-                    <Phone className="w-4 h-4" /> Contact Us
-                  </button>
+              {/* Tag */}
+              <span className="absolute top-4 left-4 bg-amber-400 text-stone-950 text-[9px] font-black tracking-[0.2em] uppercase px-2.5 py-1 rounded-sm">
+                {service.tag}
+              </span>
+
+              {/* Amber reveal line */}
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col flex-1 p-6">
+              <h3
+                className="text-base font-bold text-white uppercase tracking-wider mb-3 leading-tight"
+                style={{ fontFamily: "'Georgia', serif" }}
+              >
+                {service.title}
+              </h3>
+              <p className="text-stone-400 text-sm leading-relaxed font-light flex-1 mb-6">
+                {service.desc}
+              </p>
+
+              {/* CTA */}
+              <div className="pt-4 border-t border-stone-800">
+                <a
+                  href={`tel:${phone_number}`}
+                  className="
+                    flex items-center justify-center gap-2
+                    bg-amber-400 hover:bg-amber-300
+                    text-stone-950 font-black
+                    text-[10px] tracking-[0.15em] uppercase
+                    px-4 py-2.5 rounded-sm w-full
+                    transition-colors duration-200
+                    shadow-md shadow-amber-900/20
+                  "
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  Contact Us
                 </a>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
 };
 
 /* ================= CONSULTATION SERVICES MODERN ================= */
-const ConsultationServicesModern = () => {
-  const services = [
-    {
-      title: "Marriage Consultation",
-      img: "https://i.pinimg.com/736x/be/96/4b/be964bb4f6d6e07752fc4b363859b048.jpg",
-    },
-    {
-      title: "Couple Guidance",
-      img: "https://i.pinimg.com/736x/f5/b2/00/f5b200772b619765261b2a50b595ae72.jpg",
-    },
-    {
-      title: "Relationship Advisory",
-      img: "https://i.pinimg.com/1200x/2f/5b/b3/2f5bb3dde2c5891188f1170b5d12260f.jpg",
-    },
-    {
-      title: "Financial Consultation",
-      img: "https://i.pinimg.com/736x/40/99/9c/40999c10cdac6c327a1378c45be496b5.jpg",
-    },
-  ];
 
+const PhoneIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.65 3.38 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const ConsultationServicesModern = () => {
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-stone-950 to-neutral-900">
-      <div className="max-w-7xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-serif font-bold text-stone-100 text-center mb-2 tracking-widest uppercase"
+    <section className="w-full bg-stone-950 py-20 px-4 overflow-hidden">
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto mb-14">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="w-5 h-px bg-amber-400" />
+          <p className="text-amber-400 text-[10px] tracking-[0.35em] uppercase font-medium">
+            What We Offer
+          </p>
+        </div>
+        <h2
+          className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-none mb-4"
+          style={{ fontFamily: "'Georgia', serif" }}
         >
           Our Consultation Services
-        </motion.h2>
-        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-12"></div>
+        </h2>
+        <div className="w-12 h-1 bg-amber-400 rounded-full" />
+      </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, idx) => (
-            <motion.div
-              key={idx}
-              whileHover={{ y: -6 }}
-              transition={{ type: "spring", stiffness: 200, damping: 18 }}
-              className="bg-stone-900 border border-emerald-800/30 rounded-2xl
-                shadow-md hover:border-emerald-600/50 hover:shadow-emerald-900/20
-                transition-all duration-300 overflow-hidden"
-            >
-              <div className="h-48 w-full overflow-hidden">
-                <img
-                  src={service.img}
-                  alt={service.title}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5 text-center">
-                <h3 className="text-base font-serif font-bold text-stone-100 tracking-widest uppercase">
-                  {service.title}
-                </h3>
-                <a href={`tel:${phone_number}`}>
-                  <button
-                    className="mt-4 w-full flex items-center justify-center gap-2
-                    bg-emerald-700 hover:bg-emerald-600
-                    text-stone-100 text-sm font-serif tracking-widest uppercase
-                    py-2.5 rounded-full transition-colors duration-300 shadow-md shadow-emerald-900/30"
-                  >
-                    <Phone className="w-4 h-4" />
-                    Contact Us
-                  </button>
+      {/* Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-7xl mx-auto">
+        {services.map((service, idx) => (
+          <div
+            key={idx}
+            className="
+              group flex flex-col
+              bg-stone-900 border border-stone-800
+              hover:border-amber-400/40
+              rounded-sm overflow-hidden
+              transition-all duration-500
+            "
+          >
+            {/* Image */}
+            <div className="relative h-48 overflow-hidden">
+              <img
+                src={service.img}
+                alt={service.title}
+                className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-stone-950/40 group-hover:bg-stone-950/20 transition-colors duration-500" />
+
+              {/* Tag */}
+              <span className="absolute top-4 left-4 bg-amber-400 text-stone-950 text-[9px] font-black tracking-[0.2em] uppercase px-2.5 py-1 rounded-sm">
+                {service.tag}
+              </span>
+
+              {/* Amber reveal line */}
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col flex-1 p-5">
+              <h3
+                className="text-sm font-bold text-white uppercase tracking-wider leading-tight mb-5 flex-1"
+                style={{ fontFamily: "'Georgia', serif" }}
+              >
+                {service.title}
+              </h3>
+
+              <div className="pt-4 border-t border-stone-800">
+                <a
+                  href={`tel:${phone_number}`}
+                  className="
+                    flex items-center justify-center gap-2
+                    bg-amber-400 hover:bg-amber-300
+                    text-stone-950 font-black
+                    text-[10px] tracking-[0.15em] uppercase
+                    px-4 py-2.5 rounded-sm w-full
+                    transition-colors duration-200
+                    shadow-md shadow-amber-900/20
+                  "
+                >
+                  <PhoneIcon />
+                  Contact Us
                 </a>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -357,7 +581,7 @@ const AllServicesModern = () => {
         >
           Our Consultation Services
         </motion.h2>
-        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-16"></div>
+        <div className="w-16 h-[1px] bg-amber-400-500 mx-auto mb-16"></div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, id) => (
@@ -365,15 +589,15 @@ const AllServicesModern = () => {
               key={id}
               whileHover={{ y: -8 }}
               transition={{ type: "spring", stiffness: 180 }}
-              className="relative rounded-2xl p-[1px] bg-emerald-800/30 hover:bg-emerald-600/40 transition-colors duration-300"
+              className="relative rounded-2xl p-[1px] bg-amber-400 hover:bg-amber-400/80 transition-colors duration-300"
             >
               <div className="h-full rounded-2xl bg-stone-900 p-8 text-center shadow-xl">
                 <div
                   className="mx-auto mb-6 w-16 h-16 rounded-full
                   flex items-center justify-center
-                  bg-emerald-900/50 border border-emerald-700/50 shadow-lg shadow-emerald-900/30"
+                  bg-amber-900/50 border border-amber-700/50 shadow-lg shadow-amber-900/30"
                 >
-                  <service.icon className="w-8 h-8 text-emerald-400" />
+                  <service.icon className="w-8 h-8 text-amber-400" />
                 </div>
                 <h3 className="text-xl font-serif font-bold text-stone-100 mb-3 tracking-widest uppercase">
                   {service.title}
@@ -384,7 +608,7 @@ const AllServicesModern = () => {
                 <a href={`tel:${phone_number}`}>
                   <button
                     className="w-full py-3 rounded-full font-serif font-semibold text-stone-100 text-sm
-                    bg-emerald-700 hover:bg-emerald-600
+                    bg-amber-400 hover:bg-amber-300
                     tracking-widest uppercase transition-colors duration-300 shadow-md shadow-emerald-900/40"
                   >
                     Contact Us
@@ -414,7 +638,7 @@ function HomeLastDesign() {
           transition={{ duration: 0.8 }}
           className="flex justify-center relative"
         >
-          <div className="absolute -inset-4 rounded-full bg-emerald-900/20 blur-3xl"></div>
+          <div className="absolute -inset-4 rounded-full bg-amber-400/50 blur-3xl"></div>
           <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-2 border-emerald-600/40">
             <img
               src="https://i.pinimg.com/1200x/3d/ef/55/3def558579612a517065a7c48310e918.jpg"
@@ -432,11 +656,11 @@ function HomeLastDesign() {
           className="space-y-6 text-center md:text-left"
         >
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase">
-            <Sparkles className="inline w-7 h-7 text-emerald-400 mr-2" />
+            <Sparkles className="inline w-7 h-7 text-amber-400 mr-2" />
             {person_name}
           </h2>
 
-          <h3 className="text-lg md:text-xl font-serif font-medium text-emerald-400 tracking-widest uppercase">
+          <h3 className="text-lg md:text-xl font-serif font-medium text-amber-400 tracking-widest uppercase">
             Professional Consultation & Advisory Services
           </h3>
 
@@ -450,7 +674,7 @@ function HomeLastDesign() {
           <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-3">
             <a
               href={`tel:${phone_number}`}
-              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm shadow-lg shadow-emerald-900/40 transition-colors duration-300"
+              className="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-100 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm shadow-lg shadow-amber-900/40 transition-colors duration-300"
             >
               <Phone size={18} /> Contact Us
             </a>
@@ -458,13 +682,13 @@ function HomeLastDesign() {
               href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm hover:bg-emerald-900/20 transition-colors duration-300"
+              className="flex items-center gap-2 border border-amber-700/50 text-amber-400 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm hover:bg-amber-900/20 transition-colors duration-300"
             >
               <MessageCircle size={18} /> WhatsApp
             </a>
           </div>
 
-          <p className="mt-5 text-emerald-500 font-serif tracking-widest text-sm uppercase border-t border-emerald-800/30 pt-4">
+          <p className="mt-5 text-amber-400 font-serif tracking-widest text-sm uppercase border-t border-amber-800/30 pt-4">
             Confidential · Professional · Client-Focused
           </p>
         </motion.div>
